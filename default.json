@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for the homelab stacks (deployed by Komodo). PRs are reviewed and merged by hand; deploy in Komodo afterwards.",
+  "extends": ["config:recommended", ":timezone(Europe/Athens)"],
+  "schedule": ["* * * * 0,6"],
+  "prConcurrentLimit": 5,
+  "dependencyDashboard": true,
+  "ignoreDeps": ["lrcget-cli", "local/db-dump", "local/db-dump-quackie"],
+  "packageRules": [
+    {
+      "description": "Group the *arr apps into one PR",
+      "matchPackageNames": ["/linuxserver/(sonarr|radarr|lidarr|prowlarr)$/"],
+      "groupName": "arr apps"
+    },
+    {
+      "description": "Keep Immich server and machine-learning on the same version",
+      "matchPackageNames": ["/immich-app/immich-/"],
+      "groupName": "immich"
+    },
+    {
+      "description": "Database majors need a dump/restore - never propose them",
+      "matchPackageNames": ["/(^|/)(postgres|mariadb|mysql|mongo|redis|valkey)$/"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Immich's DB image follows Immich releases - update it by hand together with Immich",
+      "matchPackageNames": ["ghcr.io/immich-app/postgres"],
+      "enabled": false
+    },
+    {
+      "description": "Critical apps: majors wait for approval on the Dependency Dashboard",
+      "matchPackageNames": ["/authentik/", "/immich/", "/home-assistant/", "/traefik/", "/gluetun/"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "linuxserver jellyfin tags look like version-12.3ubu2604",
+      "matchPackageNames": ["linuxserver/jellyfin"],
+      "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?ubu(?<build>\\d+)$"
+    }
+  ]
+}

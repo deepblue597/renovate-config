@@ -9,6 +9,7 @@
     "* * * * 0,6"
   ],
   "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
   "dependencyDashboard": true,
   "ignoreDeps": [
     "lrcget-cli",

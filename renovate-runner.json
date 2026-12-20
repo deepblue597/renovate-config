@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-global-schema.json",
+  "platform": "github",
+  "onboarding": false,
+  "requireConfig": "required",
+  "repositories": [
+    "deepblue597/ezbookkeeping",
+    "deepblue597/ghostfolio",
+    "deepblue597/grimmory",
+    "deepblue597/homarr",
+    "deepblue597/homeassistant",
+    "deepblue597/homelab-backup",
+    "deepblue597/homelab-n8n",
+    "deepblue597/homelab-ntfy",
+    "deepblue597/homelab-scrutiny",
+    "deepblue597/immich-app",
+    "deepblue597/karakeep-app",
+    "deepblue597/media-stack-raspberry",
+    "deepblue597/Paperless",
+    "deepblue597/traefik",
+    "deepblue597/uptime-kuma"
+  ]
+}

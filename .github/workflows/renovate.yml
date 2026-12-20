@@ -1,0 +1,32 @@
+name: Renovate
+
+# Runs self-hosted Renovate across the homelab stack repos.
+# - Every morning at 08:00 Athens (06:00 UTC). New update PRs only appear on
+#   weekends because default.json has a Saturday/Sunday schedule; weekday runs
+#   just refresh the Dependency Dashboards and act on any boxes you ticked.
+# - "Run workflow" in the Actions tab runs it on demand.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: renovatebot/github-action@v48.0.3
+        with:
+          configurationFile: renovate-runner.json
+          token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          LOG_LEVEL: info

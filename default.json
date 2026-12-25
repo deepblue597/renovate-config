@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset for the homelab stacks (deployed by Komodo). PRs are reviewed and merged by hand; deploy in Komodo afterwards.",
+  "description": "Shared Renovate preset for the homelab stacks (deployed by Komodo). Patch updates of low-risk apps automerge (3-day wait); everything else is reviewed and merged by hand. Deploy happens in Komodo.",
   "extends": [
     "config:recommended",
     ":timezone(Europe/Athens)"
@@ -75,6 +75,52 @@
         "linuxserver/jellyfin"
       ],
       "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?ubu(?<build>\\d+)$"
+    },
+    {
+      "description": "Low-risk apps: patch updates merge themselves once the release is 3 days old (no CI here, so ignoreTests). Komodo deploys changed stacks. NOT here on purpose: auth, Traefik, gluetun, ntfy (the alert channel), databases, apps with data migrations (Immich, Paperless, Jellyfin, Home Assistant, n8n), backups.",
+      "matchPackageNames": [
+        "/homarr-labs/homarr$/",
+        "/karakeep-app/karakeep$/",
+        "/ghostfolio/ghostfolio$/",
+        "/louislam/uptime-kuma$/",
+        "/grimmory/grimmory$/",
+        "/mayswind/ezbookkeeping$/",
+        "/linuxserver/(sonarr|radarr|prowlarr)$/",
+        "/deluan/navidrome$/",
+        "/slskd/slskd$/",
+        "/droppedneedle/droppedneedle$/",
+        "/seerr-team/seerr$/",
+        "/cross-seed/cross-seed$/",
+        "/tmmrtn/mousehole$/",
+        "/recyclarr/recyclarr$/"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "minimumReleaseAge": "3 days",
+      "automerge": true,
+      "automergeType": "branch",
+      "ignoreTests": true
+    },
+    {
+      "description": "Same low-risk apps: split patch from minor so a pending minor doesn't hide the automergeable patch",
+      "matchPackageNames": [
+        "/homarr-labs/homarr$/",
+        "/karakeep-app/karakeep$/",
+        "/ghostfolio/ghostfolio$/",
+        "/louislam/uptime-kuma$/",
+        "/grimmory/grimmory$/",
+        "/mayswind/ezbookkeeping$/",
+        "/linuxserver/(sonarr|radarr|prowlarr)$/",
+        "/deluan/navidrome$/",
+        "/slskd/slskd$/",
+        "/droppedneedle/droppedneedle$/",
+        "/seerr-team/seerr$/",
+        "/cross-seed/cross-seed$/",
+        "/tmmrtn/mousehole$/",
+        "/recyclarr/recyclarr$/"
+      ],
+      "separateMinorPatch": true
     }
   ]
 }
